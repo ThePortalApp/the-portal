@@ -1,0 +1,313 @@
+{
+  "id": "550e8400-e29b-41d4-a716-446655440000",
+  "createdAt": "2026-01-15T10:00:00Z",
+  "updatedAt": "2026-05-20T14:30:00Z",
+  "completenessScore": 84,
+
+  "identity": {
+    "firstName": "Priya",
+    "lastName": "Sharma",
+    "preferredName": "Priya",
+    "pronouns": "she/her",
+    "headline": "Full Stack Developer & ML Enthusiast | VJTI Mumbai | Open Source Contributor",
+    "bio": "Final year Computer Engineering student at VJTI Mumbai with a focus on machine learning and full-stack development. I build things that solve real problems — currently working on a crop disease detection system for smallholder farmers in Maharashtra. I've interned at two startups, contributed to three open source projects, and published one paper at ICACCI 2025. I'm actively looking for SDE / ML Engineer roles starting July 2026.",
+    "bioShort": "Final year CE @ VJTI Mumbai. ML + full stack. Building crop disease detection. Looking for SDE / ML roles from July 2026.",
+    "location": {
+      "city": "Mumbai",
+      "state": "Maharashtra",
+      "country": "India",
+      "countryCode": "IN"
+    },
+    "contact": {
+      "email": "priya.sharma@example.com",
+      "phone": "+91-98765-43210",
+      "website": "https://priyasharma.dev"
+    },
+    "photo": "https://storage.theportal.app/photos/priya-sharma.jpg",
+    "languages": [
+      { "language": "Hindi", "proficiency": "Native" },
+      { "language": "English", "proficiency": "Fluent" },
+      { "language": "Marathi", "proficiency": "Conversational" }
+    ],
+    "interests": ["Machine Learning", "Open Source", "Badminton", "Technical Writing"],
+    "currentStatus": "Student"
+  },
+
+  "education": [
+    {
+      "id": "edu-001",
+      "institution": "Veermata Jijabai Technological Institute (VJTI)",
+      "institutionType": "Institute",
+      "degree": "B.Tech",
+      "field": "Computer Engineering",
+      "startDate": "2022-08-01",
+      "endDate": "2026-05-31",
+      "current": true,
+      "cgpa": 8.7,
+      "cgpaScale": 10,
+      "location": "Mumbai, Maharashtra",
+      "coursework": [
+        "Data Structures & Algorithms",
+        "Machine Learning",
+        "Database Management Systems",
+        "Operating Systems",
+        "Computer Networks",
+        "Software Engineering"
+      ],
+      "activities": [
+        "Technical Secretary, Computer Engineering Student Association (2024–25)",
+        "Core Team Member, VJTI CodeCell",
+        "NSS Volunteer (2022–23)"
+      ],
+      "verified": false
+    },
+    {
+      "id": "edu-002",
+      "institution": "Kendriya Vidyalaya, Nagpur",
+      "institutionType": "School",
+      "degree": "Class XII (CBSE)",
+      "field": "Science (PCM + Computer Science)",
+      "startDate": "2020-06-01",
+      "endDate": "2022-03-31",
+      "current": false,
+      "percentage": 94.2,
+      "location": "Nagpur, Maharashtra",
+      "verified": false
+    }
+  ],
+
+  "examinations": [
+    {
+      "id": "exam-001",
+      "name": "JEE Main",
+      "year": 2022,
+      "score": "97.4",
+      "percentile": 97.4
+    },
+    {
+      "id": "exam-002",
+      "name": "JEE Advanced",
+      "year": 2022,
+      "rank": "4210"
+    }
+  ],
+
+  "experience": [
+    {
+      "id": "exp-001",
+      "organisation": "AgriTech Startup (Stealth)",
+      "role": "ML Engineering Intern",
+      "type": "Internship",
+      "startDate": "2025-05-01",
+      "endDate": "2025-07-31",
+      "current": false,
+      "location": "Mumbai, Maharashtra",
+      "remote": false,
+      "description": "Worked on the computer vision pipeline for real-time crop disease detection.",
+      "highlights": [
+        "Built a ResNet-based CNN classifier achieving 91% accuracy on a custom 15,000-image dataset",
+        "Reduced model inference time from 800ms to 140ms using quantisation and ONNX export",
+        "Deployed the model to edge devices (Raspberry Pi 4) for offline use in low-connectivity regions",
+        "Wrote data collection scripts that reduced labelling time by 60% using active learning"
+      ],
+      "skills": ["Python", "PyTorch", "OpenCV", "ONNX", "Raspberry Pi", "FastAPI"]
+    },
+    {
+      "id": "exp-002",
+      "organisation": "Webify Solutions",
+      "role": "Frontend Developer Intern",
+      "type": "Internship",
+      "startDate": "2024-05-01",
+      "endDate": "2024-07-31",
+      "current": false,
+      "location": "Pune, Maharashtra",
+      "remote": true,
+      "description": "Developed and maintained React components for a B2B SaaS dashboard.",
+      "highlights": [
+        "Rebuilt the analytics dashboard reducing load time by 40% using lazy loading and memoisation",
+        "Implemented a reusable component library (12 components) now used across 3 products",
+        "Wrote unit tests achieving 78% code coverage on new components"
+      ],
+      "skills": ["React", "TypeScript", "Tailwind CSS", "Jest", "Figma"]
+    }
+  ],
+
+  "projects": [
+    {
+      "id": "proj-001",
+      "title": "CropSense — Crop Disease Detection System",
+      "type": "Research",
+      "description": "An end-to-end system for real-time crop disease detection designed for deployment on low-cost edge devices in Maharashtra's agricultural regions.",
+      "highlights": [
+        "91% classification accuracy across 14 crop diseases on a custom dataset",
+        "Offline-capable: runs on Raspberry Pi 4 without internet connectivity",
+        "React Native app for farmers with Marathi language support",
+        "Tested with 40+ farmers across 3 districts in a pilot study"
+      ],
+      "stack": ["Python", "PyTorch", "FastAPI", "React Native", "Raspberry Pi"],
+      "startDate": "2025-05-01",
+      "ongoing": true,
+      "links": {
+        "github": "https://github.com/priyasharma/cropsense",
+        "demo": "https://cropsense.demo.priyasharma.dev"
+      },
+      "teamSize": 2,
+      "role": "Lead ML Engineer"
+    },
+    {
+      "id": "proj-002",
+      "title": "OpenGrade — Open Source Grading Tool",
+      "type": "Open Source",
+      "description": "A web-based grading and feedback tool for university professors, built to simplify the evaluation of programming assignments.",
+      "highlights": [
+        "180+ GitHub stars, 34 contributors across 8 countries",
+        "Integrated with 6 university LMS platforms",
+        "Automated plagiarism detection using AST comparison"
+      ],
+      "stack": ["Next.js", "PostgreSQL", "Supabase", "Python", "TypeScript"],
+      "startDate": "2024-01-01",
+      "ongoing": true,
+      "links": {
+        "github": "https://github.com/opengrade/opengrade"
+      },
+      "teamSize": 5,
+      "role": "Core Maintainer"
+    }
+  ],
+
+  "publications": [
+    {
+      "id": "pub-001",
+      "title": "Edge-Optimised CNN for Real-Time Crop Disease Detection in Resource-Constrained Environments",
+      "type": "Conference Paper",
+      "authors": ["Priya Sharma", "Dr. Rajesh Kulkarni", "Aditya Mehta"],
+      "venue": "ICACCI 2025 — International Conference on Advances in Computing, Communications and Informatics",
+      "year": 2025,
+      "doi": "10.1109/ICACCI.2025.XXXXX",
+      "abstract": "We present an edge-optimised convolutional neural network architecture for real-time detection of crop diseases on low-cost single-board computers. Our approach achieves 91.3% accuracy across 14 disease classes while maintaining inference times below 150ms on a Raspberry Pi 4.",
+      "keywords": ["crop disease detection", "edge computing", "CNN", "precision agriculture", "model optimisation"],
+      "citations": 3,
+      "status": "Published",
+      "url": "https://ieeexplore.ieee.org/document/XXXXX"
+    }
+  ],
+
+  "skills": {
+    "technical": [
+      { "name": "Python", "category": "Programming Language", "proficiency": "Expert", "yearsOfExperience": 4 },
+      { "name": "JavaScript / TypeScript", "category": "Programming Language", "proficiency": "Advanced", "yearsOfExperience": 3 },
+      { "name": "React", "category": "Framework", "proficiency": "Advanced", "yearsOfExperience": 2 },
+      { "name": "PyTorch", "category": "Framework", "proficiency": "Advanced", "yearsOfExperience": 2 },
+      { "name": "Next.js", "category": "Framework", "proficiency": "Intermediate", "yearsOfExperience": 1.5 },
+      { "name": "PostgreSQL", "category": "Database", "proficiency": "Intermediate", "yearsOfExperience": 2 },
+      { "name": "Git", "category": "Tool", "proficiency": "Advanced", "yearsOfExperience": 4 },
+      { "name": "Docker", "category": "Tool", "proficiency": "Intermediate", "yearsOfExperience": 1 },
+      { "name": "FastAPI", "category": "Framework", "proficiency": "Intermediate", "yearsOfExperience": 1.5 },
+      { "name": "Tailwind CSS", "category": "Framework", "proficiency": "Advanced", "yearsOfExperience": 2 }
+    ],
+    "soft": [
+      "Technical Writing",
+      "Public Speaking",
+      "Team Leadership",
+      "Project Management",
+      "Mentoring"
+    ]
+  },
+
+  "certifications": [
+    {
+      "id": "cert-001",
+      "name": "Deep Learning Specialisation",
+      "issuer": "DeepLearning.AI (Coursera)",
+      "issuedDate": "2024-08-15",
+      "credentialId": "DL-SPEC-2024-XXXXX",
+      "url": "https://coursera.org/verify/XXXXX",
+      "source": "Coursera"
+    },
+    {
+      "id": "cert-002",
+      "name": "AWS Certified Cloud Practitioner",
+      "issuer": "Amazon Web Services",
+      "issuedDate": "2025-01-20",
+      "expiryDate": "2028-01-20",
+      "credentialId": "AWS-CCP-XXXXX",
+      "url": "https://aws.amazon.com/verification/XXXXX",
+      "source": "AWS"
+    }
+  ],
+
+  "achievements": {
+    "awards": [
+      {
+        "id": "award-001",
+        "title": "Best Technical Paper Award",
+        "issuer": "ICACCI 2025",
+        "date": "2025-09-20",
+        "description": "Awarded for the highest-scored student paper in the AI and Machine Learning track."
+      }
+    ],
+    "hackathons": [
+      {
+        "id": "hack-001",
+        "name": "Smart India Hackathon 2024",
+        "organiser": "Ministry of Education, Government of India",
+        "date": "2024-12-15",
+        "position": "Finalist (Top 6 nationally)",
+        "project": "AI-powered soil health monitoring system",
+        "teamSize": 6,
+        "prize": "Certificate of Excellence"
+      },
+      {
+        "id": "hack-002",
+        "name": "VJTI HackFest 2024",
+        "organiser": "VJTI Mumbai",
+        "date": "2024-03-10",
+        "position": "1st Place",
+        "project": "Accessible navigation app for visually impaired students",
+        "teamSize": 4,
+        "prize": "₹25,000 + Internship offer"
+      }
+    ],
+    "talks": [
+      {
+        "id": "talk-001",
+        "title": "Edge AI for Agriculture: Lessons from the Field",
+        "event": "VJTI Tech Symposium 2025",
+        "date": "2025-02-18",
+        "type": "Talk"
+      }
+    ],
+    "writing": [
+      {
+        "id": "write-001",
+        "title": "How I Reduced ML Model Inference Time by 82% for Edge Deployment",
+        "platform": "Medium",
+        "url": "https://medium.com/@priya-sharma/edge-ml-optimisation",
+        "date": "2025-08-05",
+        "views": 12400
+      }
+    ]
+  },
+
+  "onlinePresence": {
+    "linkedin": "priya-sharma-vjti",
+    "github": "priyasharma",
+    "orcid": "0000-0002-XXXX-XXXX",
+    "googleScholar": "XXXXXXXX",
+    "kaggle": "priya_sharma_ml",
+    "medium": "@priya-sharma",
+    "portfolio": "https://priyasharma.dev"
+  },
+
+  "references": [
+    {
+      "id": "ref-001",
+      "name": "Dr. Rajesh Kulkarni",
+      "role": "Associate Professor",
+      "organisation": "VJTI Mumbai, Department of Computer Engineering",
+      "relationship": "Academic Supervisor & Research Guide",
+      "email": "rkulkarni@vjti.ac.in",
+      "public": false
+    }
+  ]
+}

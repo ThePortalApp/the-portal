@@ -1,0 +1,352 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://github.com/ThePortalApp/the-portal/schema/profile.schema.json",
+  "title": "Portal Master Profile",
+  "description": "The canonical schema for a Portal master profile. All seven pillars of professional identity.",
+  "type": "object",
+  "required": ["id", "createdAt", "updatedAt", "identity"],
+  "properties": {
+
+    "id": {
+      "type": "string",
+      "format": "uuid",
+      "description": "Unique profile identifier"
+    },
+    "createdAt": { "type": "string", "format": "date-time" },
+    "updatedAt": { "type": "string", "format": "date-time" },
+    "completenessScore": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100,
+      "description": "Computed completeness score across all seven pillars"
+    },
+
+    "identity": {
+      "description": "PILLAR 1 — Who You Are",
+      "type": "object",
+      "properties": {
+        "firstName": { "type": "string" },
+        "lastName": { "type": "string" },
+        "preferredName": { "type": "string" },
+        "pronouns": { "type": "string" },
+        "headline": { "type": "string", "maxLength": 220, "description": "LinkedIn-style headline" },
+        "bio": { "type": "string", "maxLength": 2000 },
+        "bioShort": { "type": "string", "maxLength": 280, "description": "Twitter/conference-length bio" },
+        "location": {
+          "type": "object",
+          "properties": {
+            "city": { "type": "string" },
+            "state": { "type": "string" },
+            "country": { "type": "string" },
+            "countryCode": { "type": "string" }
+          }
+        },
+        "contact": {
+          "type": "object",
+          "properties": {
+            "email": { "type": "string", "format": "email" },
+            "phone": { "type": "string" },
+            "website": { "type": "string", "format": "uri" }
+          }
+        },
+        "photo": { "type": "string", "format": "uri" },
+        "dateOfBirth": { "type": "string", "format": "date" },
+        "gender": { "type": "string" },
+        "nationality": { "type": "string" },
+        "languages": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "language": { "type": "string" },
+              "proficiency": { "type": "string", "enum": ["Native", "Fluent", "Professional", "Conversational", "Basic"] }
+            }
+          }
+        },
+        "interests": { "type": "array", "items": { "type": "string" } },
+        "currentStatus": {
+          "type": "string",
+          "enum": ["Student", "Job Seeker", "Employed", "Freelancer", "Researcher", "Faculty", "Founder", "Open to Work"]
+        }
+      }
+    },
+
+    "education": {
+      "description": "PILLAR 2 — What You Studied",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["institution", "degree"],
+        "properties": {
+          "id": { "type": "string" },
+          "institution": { "type": "string" },
+          "institutionType": { "type": "string", "enum": ["University", "College", "School", "Institute", "Online", "Other"] },
+          "degree": { "type": "string" },
+          "field": { "type": "string" },
+          "specialisation": { "type": "string" },
+          "startDate": { "type": "string", "format": "date" },
+          "endDate": { "type": "string", "format": "date" },
+          "current": { "type": "boolean" },
+          "cgpa": { "type": "number" },
+          "cgpaScale": { "type": "number" },
+          "percentage": { "type": "number" },
+          "rank": { "type": "string" },
+          "thesis": {
+            "type": "object",
+            "properties": {
+              "title": { "type": "string" },
+              "advisor": { "type": "string" },
+              "abstract": { "type": "string" }
+            }
+          },
+          "coursework": { "type": "array", "items": { "type": "string" } },
+          "activities": { "type": "array", "items": { "type": "string" } },
+          "location": { "type": "string" },
+          "verified": { "type": "boolean" },
+          "verificationSource": { "type": "string", "description": "e.g. NAD, DigiLocker" }
+        }
+      }
+    },
+
+    "examinations": {
+      "description": "PILLAR 2 — Competitive Exams",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "string" },
+          "name": { "type": "string", "description": "e.g. JEE Main, GATE, CAT, UPSC, GRE" },
+          "year": { "type": "integer" },
+          "score": { "type": "string" },
+          "rank": { "type": "string" },
+          "percentile": { "type": "number" }
+        }
+      }
+    },
+
+    "experience": {
+      "description": "PILLAR 3 — Where You Worked",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["organisation", "role"],
+        "properties": {
+          "id": { "type": "string" },
+          "organisation": { "type": "string" },
+          "role": { "type": "string" },
+          "type": { "type": "string", "enum": ["Full-time", "Part-time", "Internship", "Freelance", "Contract", "Volunteer", "Research", "Teaching"] },
+          "startDate": { "type": "string", "format": "date" },
+          "endDate": { "type": "string", "format": "date" },
+          "current": { "type": "boolean" },
+          "location": { "type": "string" },
+          "remote": { "type": "boolean" },
+          "description": { "type": "string" },
+          "highlights": { "type": "array", "items": { "type": "string" }, "description": "Bullet-point achievements" },
+          "skills": { "type": "array", "items": { "type": "string" } },
+          "salary": {
+            "type": "object",
+            "properties": {
+              "amount": { "type": "number" },
+              "currency": { "type": "string" },
+              "period": { "type": "string", "enum": ["Annual", "Monthly", "Hourly"] },
+              "private": { "type": "boolean", "default": true }
+            }
+          }
+        }
+      }
+    },
+
+    "projects": {
+      "description": "PILLAR 4 — What You Built",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["title"],
+        "properties": {
+          "id": { "type": "string" },
+          "title": { "type": "string" },
+          "type": { "type": "string", "enum": ["Personal", "Academic", "Professional", "Open Source", "Research", "Hackathon", "Freelance"] },
+          "description": { "type": "string" },
+          "highlights": { "type": "array", "items": { "type": "string" } },
+          "stack": { "type": "array", "items": { "type": "string" } },
+          "startDate": { "type": "string", "format": "date" },
+          "endDate": { "type": "string", "format": "date" },
+          "ongoing": { "type": "boolean" },
+          "links": {
+            "type": "object",
+            "properties": {
+              "github": { "type": "string", "format": "uri" },
+              "demo": { "type": "string", "format": "uri" },
+              "paper": { "type": "string", "format": "uri" },
+              "other": { "type": "string", "format": "uri" }
+            }
+          },
+          "teamSize": { "type": "integer" },
+          "role": { "type": "string" }
+        }
+      }
+    },
+
+    "publications": {
+      "description": "PILLAR 4 — Research Output",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["title", "type"],
+        "properties": {
+          "id": { "type": "string" },
+          "title": { "type": "string" },
+          "type": { "type": "string", "enum": ["Journal Article", "Conference Paper", "Book Chapter", "Book", "Preprint", "Thesis", "Technical Report", "Patent"] },
+          "authors": { "type": "array", "items": { "type": "string" } },
+          "venue": { "type": "string", "description": "Journal or conference name" },
+          "year": { "type": "integer" },
+          "doi": { "type": "string" },
+          "orcidWorkId": { "type": "string" },
+          "abstract": { "type": "string" },
+          "keywords": { "type": "array", "items": { "type": "string" } },
+          "citations": { "type": "integer" },
+          "status": { "type": "string", "enum": ["Published", "Accepted", "Under Review", "In Preparation"] },
+          "url": { "type": "string", "format": "uri" }
+        }
+      }
+    },
+
+    "skills": {
+      "description": "PILLAR 5 — What You Know",
+      "type": "object",
+      "properties": {
+        "technical": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": { "type": "string" },
+              "category": { "type": "string", "description": "e.g. Programming Language, Framework, Tool, Platform" },
+              "proficiency": { "type": "string", "enum": ["Beginner", "Intermediate", "Advanced", "Expert"] },
+              "yearsOfExperience": { "type": "number" }
+            }
+          }
+        },
+        "soft": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+
+    "certifications": {
+      "description": "PILLAR 5 — Verified Credentials",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "string" },
+          "name": { "type": "string" },
+          "issuer": { "type": "string" },
+          "issuedDate": { "type": "string", "format": "date" },
+          "expiryDate": { "type": "string", "format": "date" },
+          "credentialId": { "type": "string" },
+          "url": { "type": "string", "format": "uri" },
+          "source": { "type": "string", "description": "e.g. NSDC, Coursera, Google, Microsoft, AWS" }
+        }
+      }
+    },
+
+    "achievements": {
+      "description": "PILLAR 6 — What You Have Done Publicly",
+      "type": "object",
+      "properties": {
+        "awards": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": { "type": "string" },
+              "title": { "type": "string" },
+              "issuer": { "type": "string" },
+              "date": { "type": "string", "format": "date" },
+              "description": { "type": "string" }
+            }
+          }
+        },
+        "hackathons": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": { "type": "string" },
+              "name": { "type": "string" },
+              "organiser": { "type": "string" },
+              "date": { "type": "string", "format": "date" },
+              "position": { "type": "string" },
+              "project": { "type": "string" },
+              "teamSize": { "type": "integer" },
+              "prize": { "type": "string" }
+            }
+          }
+        },
+        "talks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": { "type": "string" },
+              "title": { "type": "string" },
+              "event": { "type": "string" },
+              "date": { "type": "string", "format": "date" },
+              "url": { "type": "string", "format": "uri" },
+              "type": { "type": "string", "enum": ["Keynote", "Talk", "Workshop", "Panel", "Poster", "Webinar"] }
+            }
+          }
+        },
+        "writing": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": { "type": "string" },
+              "title": { "type": "string" },
+              "platform": { "type": "string" },
+              "url": { "type": "string", "format": "uri" },
+              "date": { "type": "string", "format": "date" },
+              "views": { "type": "integer" }
+            }
+          }
+        }
+      }
+    },
+
+    "onlinePresence": {
+      "description": "Platform identifiers across the professional web",
+      "type": "object",
+      "properties": {
+        "linkedin": { "type": "string" },
+        "github": { "type": "string" },
+        "orcid": { "type": "string" },
+        "googleScholar": { "type": "string" },
+        "twitter": { "type": "string" },
+        "kaggle": { "type": "string" },
+        "peerlist": { "type": "string" },
+        "medium": { "type": "string" },
+        "devto": { "type": "string" },
+        "portfolio": { "type": "string", "format": "uri" }
+      }
+    },
+
+    "references": {
+      "description": "PILLAR 7 — Who Vouches For You",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "string" },
+          "name": { "type": "string" },
+          "role": { "type": "string" },
+          "organisation": { "type": "string" },
+          "relationship": { "type": "string" },
+          "email": { "type": "string", "format": "email" },
+          "phone": { "type": "string" },
+          "public": { "type": "boolean", "default": false }
+        }
+      }
+    }
+
+  }
+}

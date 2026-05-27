@@ -1,0 +1,16 @@
+# CODEOWNERS
+# These people review PRs that touch specific files.
+# Format: file_pattern @github_username
+
+# Default owner — all files
+* @ShivamRaut1610
+
+# Core schema — extra scrutiny
+/schema/ @ShivamRaut1610
+
+# Architecture docs
+/docs/architecture.md @ShivamRaut1610
+
+# Governance and community docs
+/GOVERNANCE.md @ShivamRaut1610
+/CODE_OF_CONDUCT.md @ShivamRaut1610
